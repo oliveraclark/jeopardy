@@ -5,7 +5,7 @@ namespace Jeopardy.API.DTOs
         public List<Contestant> contestants { get; set ;} = new List<Contestant>();
     };
 
-    public class GetContestantRequest
+    public class GetContestantResponse
     {
         public Contestant contestant { get; set; } = new Contestant();
     }

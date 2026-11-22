@@ -65,6 +65,21 @@ public class GameRepository : IGameRepository
 
             game.BuzzerStatus = buzzerStatus;
             game.SelectedQuestionId = questionId;
+            game.BuzzedInContestant = Guid.Empty;
+        }
+    }
+
+    public Guid GetOrAddBuzzedInContestant(Guid id, Guid contestantId)
+    {
+        lock (_games)
+        {
+            if (!_games.TryGetValue(id, out var game))
+                throw new KeyNotFoundException($"Game with ID '{id}' was not found.");
+
+            if (game.BuzzedInContestant == Guid.Empty)
+                game.BuzzedInContestant = contestantId;
+
+            return game.BuzzedInContestant;
         }
     }
 }

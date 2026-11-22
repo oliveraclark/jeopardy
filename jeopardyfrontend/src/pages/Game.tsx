@@ -20,6 +20,7 @@ import * as signalR from "@microsoft/signalr";
 function Game() {
     const { pin } = useParams<{ pin: string }>();
     const isHost = localStorage.getItem('isHost') === 'true';
+    const contestantID = localStorage.getItem('contestantID');
     const navigate = useNavigate();
 
     const {
@@ -37,7 +38,7 @@ function Game() {
     let cancelled = false;
 
     async function loadGame() {
-            const contestantID = localStorage.getItem('contestantID');
+            
             
 
             if (!pin || (!isHost && !contestantID)) {
@@ -209,7 +210,7 @@ function Game() {
         </Box>
     }
 
-    if(!isHost) {
+    if(!isHost && contestantID) {
         return (
             <Box
             sx={{
@@ -221,7 +222,7 @@ function Game() {
                 height: '100vh'
             }}
         >
-            <Buzzer question={selectedQuestion} status={gameState?.buzzerStatus}></Buzzer>
+            <Buzzer gamePin={gameState.pin} contestantId={contestantID} question={selectedQuestion} status={gameState?.buzzerStatus}></Buzzer>
         </Box>
         )
     }

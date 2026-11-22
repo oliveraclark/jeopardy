@@ -14,6 +14,8 @@ public class Game
 
     public BuzzerStatus BuzzerStatus { get; set; } = BuzzerStatus.NotActive;
 
+    public Guid BuzzedInContestant { get; set; } = Guid.Empty;
+
     public List<Contestant> Contestants { get; set; } = new();
 
     public List<string> AnsweredQuestionIds { get; set; } = new List<string>();
@@ -25,4 +27,11 @@ public enum BuzzerStatus
 {
     Active,
     NotActive
+}
+
+public enum TryBuzzStatus
+{
+    Success,
+    Fail,
+    Error
 }

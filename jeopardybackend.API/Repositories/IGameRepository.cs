@@ -10,4 +10,5 @@ public interface IGameRepository
     bool AddContestant(Game game, Contestant contestant);
     void AddAnsweredQuestion(Guid id, string questionId);
     void ChangeBuzzerStatus(Guid id, BuzzerStatus buzzerStatus, string? questionId);
+    Guid GetOrAddBuzzedInContestant(Guid id, Guid contestantId);
 }

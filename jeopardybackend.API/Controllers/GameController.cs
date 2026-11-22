@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.SignalR;
 using Jeopardy.API.DTOs;
 using Jeopardy.API.Services;
 using Jeopardy.API.Hubs;
+using Jeopardy.API.Models;
 
 
 namespace Jeopardy.API.Controllers;
@@ -102,7 +103,7 @@ public class GamesController : ControllerBase
             return NotFound("Contestant or game not found");
         }
 
-        return Ok(new GetContestantRequest
+        return Ok(new GetContestantResponse
         {
             contestant = contestant
         });
@@ -153,6 +154,34 @@ public class GamesController : ControllerBase
 
         return Ok();
 
+    }
+
+    [HttpPatch("{pin:int}/buzz")]
+    public async Task<IActionResult> ReceiveBuzz(int pin, [FromBody] ReceivePingRequest request)
+    {
+        var game = _gameService.GetGameByPin(pin.ToString());
+
+        if (game == null)
+        {
+            return NotFound("Game not found");
+        }
+
+        var buzzedInContestantId = _gameService.GetOrAddBuzzedInContestant(
+            pin.ToString(),
+            request.contestantId
+        );
+
+        if (buzzedInContestantId == Guid.Empty)
+        {
+            return Ok(new ReceivePingResponse { status = TryBuzzStatus.Error.ToString() });
+        }
+
+        if (buzzedInContestantId == request.contestantId)
+        {
+            return Ok(new ReceivePingResponse { status = TryBuzzStatus.Success.ToString() });
+        }
+
+        return Ok(new ReceivePingResponse { status = TryBuzzStatus.Fail.ToString() });
     }
 
 

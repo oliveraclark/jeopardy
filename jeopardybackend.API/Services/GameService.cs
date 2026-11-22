@@ -87,5 +87,22 @@ namespace Jeopardy.API.Services
 
             _repository.ChangeBuzzerStatus(game.Id, buzzerStatus, questionId);
         }
+
+        public Guid GetOrAddBuzzedInContestant(string pin, Guid contestantId)
+        {
+            var game = GetGameByPin(pin);
+
+            if(game == null)
+            {
+                throw new Exception("Not Found, how did you get here?! Stop trying to hack me or else");
+            }
+
+            if(game.BuzzerStatus == BuzzerStatus.NotActive)
+            {
+                return Guid.Empty;
+            }
+
+            return _repository.GetOrAddBuzzedInContestant(game.Id, contestantId);
+        }
     }
 }

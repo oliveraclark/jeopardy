@@ -22,4 +22,13 @@ public class SwitchBuzzersRequest
     public string? QuestionId { get; set; } = null;
 }
 
+public class ReceivePingRequest
+{
+    public Guid contestantId { get; set; }
+}
+
+public class ReceivePingResponse
+{
+    public string status { get; set; } = string.Empty;
+}
 
