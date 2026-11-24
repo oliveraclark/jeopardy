@@ -1,0 +1,281 @@
+import { useEffect, useState, useRef } from 'react';
+import { useNavigate, useParams } from 'react-router-dom';
+
+import { gameTiles } from '../data/question.data';
+import { Contestant } from '../data/contestants.data';
+import { BuzzerStatus, GameState } from '../types/game.types';
+
+import { Box, Button, FormControl, InputLabel, MenuItem, Select, Typography } from '@mui/material';
+import type { SelectChangeEvent } from '@mui/material/Select';
+import SentimentVerySatisfiedIcon from '@mui/icons-material/SentimentVerySatisfied';
+
+import { getGame } from '../services/gameService';
+import { useGameState } from '../hooks/useGameState';
+import * as signalR from "@microsoft/signalr";
+
+function Host() {
+    const { pin } = useParams<{ pin: string }>();
+    const navigate = useNavigate();
+    const connectionRef = useRef<signalR.HubConnection | null>(null);
+    
+    const [selectedContestant, setSelectedContestant] = useState<Contestant>();
+
+    const {
+        selectedQuestion,
+        gameState,
+        updateGameState,
+        selectQuestionById,
+        updateContestantScore,
+        markQuestionAnswered,
+        addContestantToState
+    } = useGameState();
+
+    const handleContestantChange = (event: SelectChangeEvent<string>) => {
+        const contestant = gameState?.contestants.find(
+            candidate => candidate.id === event.target.value
+        );
+        setSelectedContestant(contestant);
+    };
+
+    const handleLaughClick = async () => {
+        if (!selectedContestant || !pin) return;
+
+        const connection = connectionRef.current;
+        if (!connection || connection.state !== signalR.HubConnectionState.Connected) {
+            console.error('SignalR is not connected');
+            return;
+        }
+
+        try {
+            await connection.invoke(
+                'PlayAudio',
+                pin,
+                selectedContestant.id,
+                'laughTrack'
+            );
+        } catch (error) {
+            console.error('Failed to request laugh track:', error);
+        }
+    };
+        
+
+    useEffect(() => {
+        let connection: signalR.HubConnection | null = null;
+        let cancelled = false;
+
+    async function loadHostScreen() {
+        if (!pin) {
+            navigate('/', { replace: true });
+            return;
+        }
+
+        try {
+            const fetchedGame = await getGame(pin);
+
+            if (cancelled) return;
+
+            const loadedGameState: GameState = {
+                id: fetchedGame.gameId,
+                pin,
+                contestants: fetchedGame.contestants,
+                gameQuestions: gameTiles.map(question => ({
+                    ...question,
+                    answered: fetchedGame.answeredQuestionIds.includes(question.id)
+                })),
+                selectedQuestionId: null,
+                buzzerStatus: BuzzerStatus.NotActive
+            };
+
+            updateGameState(loadedGameState);
+
+            // Create SignalR connection
+            connection = new signalR.HubConnectionBuilder()
+                .withUrl('http://localhost:5238/gameHub')
+                .withAutomaticReconnect()
+                .build();
+
+            connectionRef.current = connection;
+
+            // Listen for contestants joining
+            connection.on(
+                'ContestantJoined',
+                (contestant: Contestant) => {
+                    if (!cancelled) {
+                        addContestantToState(contestant);
+                    }
+                }
+            );
+
+            connection.on(
+                'ScoreChange',
+                (contestantId: string, score: number, questionId: string) => {
+                    if (cancelled) return;
+
+                    updateContestantScore(contestantId, score);
+                    if (score > 0) markQuestionAnswered(questionId);
+                }
+            );
+
+            connection.on('BuzzersChanged', (questionId: string | null) => {
+                selectQuestionById(questionId);
+            });
+            
+
+            connection.onreconnected(async () => {
+                if (cancelled) return;
+
+                console.log('SignalR reconnected. Rejoining game:', pin);
+
+                try {
+                    await connection?.invoke('JoinGame', pin);
+                    console.log('Successfully rejoined game:', pin);
+                } catch (error) {
+                    console.error('Failed to rejoin game:', error);
+                }
+            });
+
+            // Connect and join the game group
+            await connection.start();
+
+            if (cancelled) {
+                await connection.stop();
+                return;
+            }
+
+            await connection.invoke('JoinGame', pin);
+
+            console.log('Connected to SignalR game:', pin);
+
+        } catch (error) {
+            console.error('Failed to load game:', error);
+
+            if (!cancelled) {
+                navigate('/', { replace: true });
+            }
+        }
+    }
+
+    loadHostScreen();
+
+    return () => {
+        cancelled = true;
+
+        if (connection) {
+            connection.stop();
+        }
+    };
+    }, [pin, navigate, updateGameState, addContestantToState]);
+
+    return (
+        <Box
+            component="main"
+            sx={{
+                height: '100dvh',
+                width: '100%',
+                boxSizing: 'border-box',
+                overflow: 'hidden',
+                display: 'flex',
+                flexDirection: 'column',
+                gap: 2,
+                p: 2,
+                pt: 'max(16px, env(safe-area-inset-top))',
+                pb: 'max(16px, env(safe-area-inset-bottom))'
+            }}
+        >
+            <Box
+                sx={{
+                    width: '100%',
+                    flex: '1 1 0',
+                    minHeight: 0,
+                    boxSizing: 'border-box',
+                    display: 'flex',
+                    flexDirection: 'column',
+                    justifyContent: 'center',
+                    gap: 2,
+                    p: 2,
+                    border: 1,
+                    borderColor: 'divider',
+                    borderRadius: 2,
+                    overflowY: 'auto'
+                }}
+            >
+                <Typography
+                    variant="h2"
+                    sx={{
+                        minHeight: '1.2em',
+                        fontSize: 'clamp(1.5rem, 7vw, 2.5rem)',
+                        lineHeight: 1.2,
+                        overflowWrap: 'anywhere'
+                    }}
+                >
+                    {selectedQuestion?.hint ?? ''}
+                </Typography>
+                <Typography
+                    variant="h2"
+                    sx={{
+                        minHeight: '1.2em',
+                        fontSize: 'clamp(1.5rem, 7vw, 2.5rem)',
+                        lineHeight: 1.2,
+                        overflowWrap: 'anywhere'
+                    }}
+                >
+                    {selectedQuestion?.answer ?? ''}
+                </Typography>
+            </Box>
+            <Box
+                sx={{
+                    display: 'flex',
+                    flexDirection: 'column',
+                    alignItems: 'stretch',
+                    gap: 1,
+                    flexShrink: 0,
+                    width: '100%',
+                    minHeight: '200px'
+                }}
+            >
+                <FormControl fullWidth required sx={{mb: 3, maxWidth: '400px'}}>
+                    <InputLabel id="contestant-select">Contestant</InputLabel>
+                    <Select
+                        labelId="contestant-select"
+                        label="Contestant"
+                        value={selectedContestant?.id ?? ''}
+                        onChange={handleContestantChange}
+                        sx={{ minHeight: 56, fontSize: '1.125rem' }}
+                    >
+                        {gameState?.contestants.map(contestant => (
+                            <MenuItem key={contestant.id} value={contestant.id}>
+                                {contestant.name}
+                            </MenuItem>
+                        ))}
+                    </Select>
+                </FormControl>
+                <Box
+                    sx={{
+                        display: 'grid',
+                        gridTemplateColumns: 'repeat(3, minmax(0, 1fr))',
+                        gap: 1,
+                        width: '100%'
+                    }}
+                >
+                    <Button
+                        size="small"
+                        variant="contained"
+                        aria-label="Play laugh track"
+                        sx={{
+                            minWidth: 56,
+                            width: 56,
+                            height: 56,
+                            p: 1,
+                            justifySelf: 'center',
+                            touchAction: 'manipulation'
+                        }}
+                        onClick={handleLaughClick}
+                    >
+                        <SentimentVerySatisfiedIcon fontSize="medium" />
+                    </Button>
+                </Box>
+            </Box>
+        </Box>
+    );
+}
+export default Host

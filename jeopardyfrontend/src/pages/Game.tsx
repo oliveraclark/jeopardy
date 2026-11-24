@@ -1,7 +1,7 @@
 
 import { useEffect } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
-import { Box } from '@mui/material';
+import { Box, Button, Typography } from '@mui/material';
 
 import GameBoard from '../components/common/GameBoard';
 import QuestionDialogue from '../components/common/QuestionDialogue';
@@ -15,6 +15,7 @@ import { BuzzerStatus, GameQuestion, GameState } from '../types/game.types';
 import { recordAnsweredQuestion } from '../services/contestantService';
 import { getGame, switchBuzzers } from '../services/gameService';
 import { useGameState } from '../hooks/useGameState';
+import { isGameAudioId, useGameAudio } from '../hooks/useGameAudio';
 import * as signalR from "@microsoft/signalr";
 
 function Game() {
@@ -22,6 +23,13 @@ function Game() {
     const isHost = localStorage.getItem('isHost') === 'true';
     const contestantID = localStorage.getItem('contestantID');
     const navigate = useNavigate();
+    const {
+        audioError,
+        enableAudio,
+        isAudioEnabled,
+        isEnablingAudio,
+        playAudio
+    } = useGameAudio();
 
     const {
         selectedQuestion,
@@ -34,13 +42,10 @@ function Game() {
     } = useGameState();
 
     useEffect(() => {
-    let connection: signalR.HubConnection | null = null;
-    let cancelled = false;
+        let connection: signalR.HubConnection | null = null;
+        let cancelled = false;
 
-    async function loadGame() {
-            
-            
-
+        async function loadGame() {
             if (!pin || (!isHost && !contestantID)) {
                 navigate('/', { replace: true });
                 return;
@@ -77,14 +82,13 @@ function Game() {
 
                 updateGameState(loadedGameState);
 
-                // Create SignalR connection
-                connection = new signalR.HubConnectionBuilder()
+                const hubConnection = new signalR.HubConnectionBuilder()
                     .withUrl('http://localhost:5238/gameHub')
                     .withAutomaticReconnect()
                     .build();
+                connection = hubConnection;
 
-                // Listen for contestants joining
-                connection.on(
+                hubConnection.on(
                     'ContestantJoined',
                     (contestant: Contestant) => {
                         if (!cancelled) {
@@ -93,9 +97,8 @@ function Game() {
                     }
                 );
 
-                if(!isHost) {
-                    // Listen for score changes
-                    connection.on(
+                if (!isHost) {
+                    hubConnection.on(
                         'ScoreChange',
                         (contestantId: string, score: number, questionId: string) => {
                             if (cancelled) return;
@@ -105,56 +108,94 @@ function Game() {
                         }
                     );
 
-                    connection.on('BuzzersChanged', (questionId: string | null) => {
+                    hubConnection.on('BuzzersChanged', (questionId: string | null) => {
                         selectQuestionById(questionId);
                     });
-                }
-                
 
-                connection.onreconnected(async () => {
+                    hubConnection.on('PlayAudio', (audioId: string) => {
+                        if (cancelled) return;
+
+                        if (!isGameAudioId(audioId)) {
+                            console.error(`Received unknown game audio ID: ${audioId}`);
+                            return;
+                        }
+
+                        void playAudio(audioId).catch(error => {
+                            console.error(`Failed to play game audio "${audioId}":`, error);
+                        });
+                    });
+                }
+
+                const joinGame = async () => {
+                    if (isHost) {
+                        await hubConnection.invoke('JoinGame', pin);
+                        return;
+                    }
+
+                    if (!contestantID) {
+                        throw new Error('Cannot join the game without a contestant ID.');
+                    }
+
+                    await hubConnection.invoke(
+                        'JoinContestantGame',
+                        pin,
+                        contestantID
+                    );
+                };
+
+                hubConnection.onreconnected(async () => {
                     if (cancelled) return;
 
                     console.log('SignalR reconnected. Rejoining game:', pin);
 
                     try {
-                        await connection?.invoke('JoinGame', pin);
+                        await joinGame();
                         console.log('Successfully rejoined game:', pin);
                     } catch (error) {
                         console.error('Failed to rejoin game:', error);
                     }
                 });
 
-                // Connect and join the game group
-                await connection.start();
+                await hubConnection.start();
 
                 if (cancelled) {
-                    await connection.stop();
+                    await hubConnection.stop();
                     return;
                 }
 
-                await connection.invoke('JoinGame', pin);
+                await joinGame();
 
                 console.log('Connected to SignalR game:', pin);
 
             } catch (error) {
-                console.error('Failed to load game:', error);
+                if (cancelled) return;
 
-                if (!cancelled) {
-                    navigate('/', { replace: true });
-                }
+                console.error('Failed to load game:', error);
+                navigate('/', { replace: true });
             }
         }
 
-        loadGame();
+        void loadGame();
 
         return () => {
             cancelled = true;
 
             if (connection) {
-                connection.stop();
+                void connection.stop();
             }
         };
-    }, [pin, navigate, updateGameState, addContestantToState]);
+    }, [
+        pin,
+        isHost,
+        contestantID,
+        navigate,
+        updateGameState,
+        addContestantToState,
+        updateContestantScore,
+        markQuestionAnswered,
+        selectQuestionById,
+        playAudio
+    ]);
 
     async function submitAnswer(
         contestant: Contestant,
@@ -213,18 +254,69 @@ function Game() {
     if(!isHost && contestantID) {
         return (
             <Box
-            sx={{
-                display: 'flex',
-                flexDirection: 'column',
-                gap: 10,
-                justifyContent: 'center',
-                alignItems: 'center',
-                height: '100vh'
-            }}
-        >
-            <Buzzer gamePin={gameState.pin} contestantId={contestantID} question={selectedQuestion} status={gameState?.buzzerStatus}></Buzzer>
-        </Box>
-        )
+                sx={{
+                    display: 'flex',
+                    justifyContent: 'center',
+                    alignItems: 'center',
+                    height: '100dvh'
+                }}
+            >
+                <Buzzer
+                    gamePin={gameState.pin}
+                    contestantId={contestantID}
+                    question={selectedQuestion}
+                    status={gameState.buzzerStatus}
+                />
+                {(!isAudioEnabled || audioError) && (
+                    <Box
+                        sx={{
+                            position: 'fixed',
+                            right: 'max(12px, env(safe-area-inset-right))',
+                            bottom: 'max(12px, env(safe-area-inset-bottom))',
+                            display: 'flex',
+                            flexDirection: 'column',
+                            alignItems: 'flex-end',
+                            gap: 0.5,
+                            zIndex: 1300
+                        }}
+                    >
+                        {audioError && (
+                            <Typography
+                                role="alert"
+                                color="error"
+                                sx={{ maxWidth: 240, textAlign: 'right' }}
+                            >
+                                {audioError}
+                            </Typography>
+                        )}
+                        {!isAudioEnabled && (
+                            <Button
+                                variant="outlined"
+                                size="small"
+                                onClick={enableAudio}
+                                disabled={isEnablingAudio}
+                                sx={{
+                                    minHeight: 36,
+                                    px: 1.5,
+                                    color: 'text.secondary',
+                                    borderColor: 'divider',
+                                    backgroundColor: 'background.paper',
+                                    boxShadow: 'none',
+                                    textTransform: 'none',
+                                    whiteSpace: 'nowrap',
+                                    '&:hover': {
+                                        borderColor: 'text.secondary',
+                                        backgroundColor: 'background.paper'
+                                    }
+                                }}
+                            >
+                                {isEnablingAudio ? 'Preparing audio...' : 'Enable audio'}
+                            </Button>
+                        )}
+                    </Box>
+                )}
+            </Box>
+        );
     }
 
     return (
