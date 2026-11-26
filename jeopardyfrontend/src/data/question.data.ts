@@ -1,115 +1,114 @@
-import { GameQuestion, QuestionType } from "../types/game.types";
+import { GameQuestion } from "../types/game.types";
+
+type QuestionClue =
+    | Pick<Extract<GameQuestion, { kind: 'text' }>, 'kind' | 'clue'>
+    | Pick<Extract<GameQuestion, { kind: 'image' }>, 'kind' | 'clue'>
+    | Pick<Extract<GameQuestion, { kind: 'audio' }>, 'kind' | 'clue'>;
 
 function createGameTile(
-    questionType: QuestionType,
+    category: string,
     value: number,
     hint: string,
+    questionClue: QuestionClue,
     answer: string,
-    ): GameQuestion {
-    return {
-        id: `${questionType.toLowerCase()}-${value}`,
-        questionType,
+): GameQuestion {
+    const baseQuestion = {
+        id: `${category.toLowerCase()}-${value}`,
+        category,
         value,
         hint,
         answer,
         answered: false
     };
-};
+
+    switch (questionClue.kind) {
+        case 'text':
+            return { ...baseQuestion, kind: 'text', clue: questionClue.clue };
+        case 'image':
+            return { ...baseQuestion, kind: 'image', clue: questionClue.clue };
+        case 'audio':
+            return { ...baseQuestion, kind: 'audio', clue: questionClue.clue };
+    }
+}
 
 export const gameTiles: GameQuestion[] = [
-    // History
+    // Flags
     createGameTile(
-        QuestionType.History,
+        'Flags',
         100,
-        "This ancient civilisation built the pyramids at Giza.",
-        "What is ancient Egypt?"
+        'This North American country’s flag features a red maple leaf on a white field.',
+        {
+            kind: 'image',
+            clue: {
+                src: `${process.env.PUBLIC_URL}/assets/canada.jpg`,
+                alt: 'Flag of Canada'
+            }
+        },
+        'What is Canada?'
     ),
     createGameTile(
-        QuestionType.History,
+        'Flags',
         200,
-        "This ship sank on its maiden voyage in April 1912.",
-        "What is the Titanic?"
+        'This is the only national flag that is not rectangular and consists of two stacked pennants.',
+        {
+            kind: 'image',
+            clue: {
+                src: `${process.env.PUBLIC_URL}/assets/nepal.svg`,
+                alt: 'Flag of Nepal'
+            }
+        },
+        'What is Nepal?'
     ),
     createGameTile(
-        QuestionType.History,
+        'Flags',
         300,
-        "This wall divided a European capital from 1961 until 1989.",
-        "What is the Berlin Wall?"
+        'This landlocked country between Central and South Asia has Kabul as its capital.',
+        {
+            kind: 'image',
+            clue: {
+                src: `${process.env.PUBLIC_URL}/assets/afghanistan.svg`,
+                alt: 'Flag of Afghanistan'
+            }
+        },
+        'What is Afghanistan?'
     ),
     createGameTile(
-        QuestionType.History,
+        'Flags',
         400,
-        "This French military leader became emperor in 1804.",
-        "Who was Napoleon Bonaparte?"
+        'This country has a flag of orange, white, and green vertical stripes.',
+        {
+            kind: 'image',
+            clue: {
+                src: `${process.env.PUBLIC_URL}/assets/ivory-coast.svg`,
+                alt: 'Flag of Ivory Coast'
+            }
+        },
+        'What is Ivory Coast?'
     ),
     createGameTile(
-        QuestionType.History,
+        'Flags',
         500,
-        "This New Zealand treaty was signed in 1840 between Māori chiefs and the British Crown.",
-        "What is the Treaty of Waitangi?"
-    ),
-
-    // Geography
-    createGameTile(
-        QuestionType.Geography,
-        100,
-        "This is the largest ocean on Earth.",
-        "What is the Pacific Ocean?"
-    ),
-    createGameTile(
-        QuestionType.Geography,
-        200,
-        "This country is home to the cities of Sydney and Melbourne.",
-        "What is Australia?"
+        'This European city-state is an independent enclave within Rome, and its flag is yellow and white.',
+        {
+            kind: 'image',
+            clue: {
+                src: `${process.env.PUBLIC_URL}/assets/vatican.svg`,
+                alt: 'Flag of Vatican City'
+            }
+        },
+        'What is Vatican City?'
     ),
     createGameTile(
-        QuestionType.Geography,
-        300,
-        "This river flows through Egypt and is one of the world's longest rivers.",
-        "What is the Nile?"
-    ),
-    createGameTile(
-        QuestionType.Geography,
-        400,
-        "This South American country is home to the city of Rio de Janeiro.",
-        "What is Brazil?"
-    ),
-    createGameTile(
-        QuestionType.Geography,
-        500,
-        "This landlocked country lies between China and Russia and has Ulaanbaatar as its capital.",
-        "What is Mongolia?"
-    ),
-
-    // Film
-    createGameTile(
-        QuestionType.Film,
-        100,
-        "This 1994 Disney film features a lion cub named Simba.",
-        "What is The Lion King?"
-    ),
-    createGameTile(
-        QuestionType.Film,
-        200,
-        "In this film series, a young wizard attends Hogwarts School of Witchcraft and Wizardry.",
-        "What is Harry Potter?"
-    ),
-    createGameTile(
-        QuestionType.Film,
-        300,
-        "This 1997 romantic disaster film features Jack and Rose aboard a famous ocean liner.",
-        "What is Titanic?"
-    ),
-    createGameTile(
-        QuestionType.Film,
-        400,
-        "In this science-fiction film franchise, Darth Vader is the father of Luke Skywalker.",
-        "What is Star Wars?"
-    ),
-    createGameTile(
-        QuestionType.Film,
-        500,
-        "This 2010 Christopher Nolan film explores dreams within dreams and stars Leonardo DiCaprio.",
-        "What is Inception?"
-    ),
+        'Flags',
+        600,
+        'his remote Australian territory’s flag features a golden seabird and the Southern Cross.',
+        {
+            kind: 'image',
+            clue: {
+                src: `${process.env.PUBLIC_URL}/assets/xmas-island.svg`,
+                alt: 'Flag of answer'
+            }
+        },
+        'What is Christmas Island?'
+    )
 ];

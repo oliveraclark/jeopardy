@@ -31,7 +31,7 @@ function Buzzer({gamePin, contestantId, question, status}: BuzzerProps) {
 
                 if (response.status === PingStatus.Success) {
                     if (!audioRef.current) {
-                        audioRef.current = new Audio(`${process.env.PUBLIC_URL}/buzzedIn.mp3`)
+                        audioRef.current = new Audio(`${process.env.PUBLIC_URL}/assets/buzzedIn.mp3`)
                     }
 
                     if (audioRef.current.paused) {

@@ -35,7 +35,38 @@ function QuestionDialogue({
     const [validationError, setValidationError] = useState(false);
     const [showHint, setShowHint] = useState(true);
 
-    const textToShow = showHint ? selectedTile.hint : selectedTile.answer;
+    const renderClue = () => {
+        switch (selectedTile.kind) {
+            case 'text':
+                return selectedTile.clue.text;
+            case 'image':
+                return (
+                    <Box
+                        component="img"
+                        src={selectedTile.clue.src}
+                        alt={selectedTile.clue.alt}
+                        sx={{
+                            display: 'block',
+                            maxWidth: '100%',
+                            maxHeight: '50vh',
+                            mx: 'auto',
+                            objectFit: 'contain'
+                        }}
+                    />
+                );
+            case 'audio':
+                return (
+                    <Box
+                        role="status"
+                        sx={{ textAlign: 'center', fontSize: '1.5rem' }}
+                    >
+                        Audio clue — playback coming soon
+                    </Box>
+                );
+        }
+    };
+
+    const contentToShow = showHint ? renderClue() : selectedTile.answer;
 
     const handleAnswerSelection = (e: SelectChangeEvent) => {
         setIsCorrect(e.target.value === 'true');
@@ -65,7 +96,7 @@ function QuestionDialogue({
     return (
         <Dialog fullWidth maxWidth="md" onClose={() => setSelectedTile(null)} open={true}>
             <DialogTitle sx={{ fontSize: "4em", m: 1 }}>
-                {selectedTile.questionType} for ${selectedTile.value}
+                {selectedTile.category} for ${selectedTile.value}
             </DialogTitle>
 
             <Card
@@ -74,7 +105,7 @@ function QuestionDialogue({
                 sx={{ m: 2, cursor: 'pointer' }}
             >
                 <CardContent sx={{ fontSize: "6em" }}>
-                    {textToShow}
+                    {contentToShow}
                 </CardContent>
             </Card>
 
