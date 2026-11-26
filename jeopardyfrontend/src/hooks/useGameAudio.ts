@@ -1,7 +1,11 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 
 const audioAssets = {
-    laughTrack: `${process.env.PUBLIC_URL}/assets/laughtrack-1.mp3`
+    laughTrack: `${process.env.PUBLIC_URL}/assets/laughtrack-1.mp3`,
+    correct: `${process.env.PUBLIC_URL}/assets/correct.mp3`,
+    incorrect: `${process.env.PUBLIC_URL}/assets/incorrect.mp3`,
+    ohno: `${process.env.PUBLIC_URL}/assets/ohno.mp3`
+
 } as const;
 
 export type GameAudioId = keyof typeof audioAssets;

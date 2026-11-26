@@ -8,9 +8,13 @@ import { BuzzerStatus, GameState } from '../types/game.types';
 import { Box, Button, FormControl, InputLabel, MenuItem, Select, Typography } from '@mui/material';
 import type { SelectChangeEvent } from '@mui/material/Select';
 import SentimentVerySatisfiedIcon from '@mui/icons-material/SentimentVerySatisfied';
+import ThumbUpIcon from '@mui/icons-material/ThumbUp';
+import ThumbDownIcon from '@mui/icons-material/ThumbDown';
+import SentimentDissatisfiedIcon from '@mui/icons-material/SentimentDissatisfied';
 
 import { getGame } from '../services/gameService';
 import { useGameState } from '../hooks/useGameState';
+import type { GameAudioId } from '../hooks/useGameAudio';
 import * as signalR from "@microsoft/signalr";
 
 function Host() {
@@ -37,7 +41,7 @@ function Host() {
         setSelectedContestant(contestant);
     };
 
-    const handleLaughClick = async () => {
+    const handleSoundClick = async (audioId: GameAudioId) => {
         if (!selectedContestant || !pin) return;
 
         const connection = connectionRef.current;
@@ -51,13 +55,12 @@ function Host() {
                 'PlayAudio',
                 pin,
                 selectedContestant.id,
-                'laughTrack'
+                audioId
             );
         } catch (error) {
             console.error('Failed to request laugh track:', error);
         }
     };
-        
 
     useEffect(() => {
         let connection: signalR.HubConnection | null = null;
@@ -269,9 +272,57 @@ function Host() {
                             justifySelf: 'center',
                             touchAction: 'manipulation'
                         }}
-                        onClick={handleLaughClick}
+                        onClick={() => void handleSoundClick('laughTrack')}
                     >
                         <SentimentVerySatisfiedIcon fontSize="medium" />
+                    </Button>
+                    <Button
+                        size="small"
+                        variant="contained"
+                        aria-label="Play laugh track"
+                        sx={{
+                            minWidth: 56,
+                            width: 56,
+                            height: 56,
+                            p: 1,
+                            justifySelf: 'center',
+                            touchAction: 'manipulation'
+                        }}
+                        onClick={() => void handleSoundClick('correct')}
+                    >
+                        <ThumbUpIcon fontSize="medium" />
+                    </Button>
+                    <Button
+                        size="small"
+                        variant="contained"
+                        aria-label="Play laugh track"
+                        sx={{
+                            minWidth: 56,
+                            width: 56,
+                            height: 56,
+                            p: 1,
+                            justifySelf: 'center',
+                            touchAction: 'manipulation'
+                        }}
+                        onClick={() => void handleSoundClick('incorrect')}
+                    >
+                        <ThumbDownIcon fontSize="medium" />
+                    </Button>
+                    <Button
+                        size="small"
+                        variant="contained"
+                        aria-label="Play laugh track"
+                        sx={{
+                            minWidth: 56,
+                            width: 56,
+                            height: 56,
+                            p: 1,
+                            justifySelf: 'center',
+                            touchAction: 'manipulation'
+                        }}
+                        onClick={() => void handleSoundClick('ohno')}
+                    >
+                        <SentimentDissatisfiedIcon fontSize="medium" />
                     </Button>
                 </Box>
             </Box>
