@@ -40,7 +40,7 @@ export const gameTiles: GameQuestion[] = [
         {
             kind: 'image',
             clue: {
-                src: `${process.env.PUBLIC_URL}/assets/canada.jpg`,
+                src: `${process.env.PUBLIC_URL}/assets/flags/canada.jpg`,
                 alt: 'Flag of Canada'
             }
         },
@@ -53,7 +53,7 @@ export const gameTiles: GameQuestion[] = [
         {
             kind: 'image',
             clue: {
-                src: `${process.env.PUBLIC_URL}/assets/nepal.svg`,
+                src: `${process.env.PUBLIC_URL}/assets/flags/nepal.svg`,
                 alt: 'Flag of Nepal'
             }
         },
@@ -66,7 +66,7 @@ export const gameTiles: GameQuestion[] = [
         {
             kind: 'image',
             clue: {
-                src: `${process.env.PUBLIC_URL}/assets/afghanistan.svg`,
+                src: `${process.env.PUBLIC_URL}/assets/flags/afghanistan.svg`,
                 alt: 'Flag of Afghanistan'
             }
         },
@@ -79,7 +79,7 @@ export const gameTiles: GameQuestion[] = [
         {
             kind: 'image',
             clue: {
-                src: `${process.env.PUBLIC_URL}/assets/ivory-coast.svg`,
+                src: `${process.env.PUBLIC_URL}/assets/flags/ivory-coast.svg`,
                 alt: 'Flag of Ivory Coast'
             }
         },
@@ -92,7 +92,7 @@ export const gameTiles: GameQuestion[] = [
         {
             kind: 'image',
             clue: {
-                src: `${process.env.PUBLIC_URL}/assets/vatican.svg`,
+                src: `${process.env.PUBLIC_URL}/assets/flags/vatican.svg`,
                 alt: 'Flag of Vatican City'
             }
         },
@@ -105,10 +105,49 @@ export const gameTiles: GameQuestion[] = [
         {
             kind: 'image',
             clue: {
-                src: `${process.env.PUBLIC_URL}/assets/xmas-island.svg`,
+                src: `${process.env.PUBLIC_URL}/assets/flags/xmas-island.svg`,
                 alt: 'Flag of answer'
             }
         },
         'What is Christmas Island?'
+    ),
+    createGameTile(
+        'Songs',
+        100,
+        'This 1995 Britpop hit by Oasis became an international singalong.',
+        {
+            kind: 'audio',
+            clue: {
+                hintSrc: `${process.env.PUBLIC_URL}/assets/songs/hint/wonderwall.mp3`,
+                answerSrc: `${process.env.PUBLIC_URL}/assets/songs/answer/wonderwall.mp3`
+            }
+        },
+        'What is "Wonderwall" by Oasis?'
+    ),
+    createGameTile(
+        'Songs',
+        200,
+        'This 1991 Nirvana single became one of the defining songs of the grunge era.',
+        {
+            kind: 'audio',
+            clue: {
+                hintSrc: `${process.env.PUBLIC_URL}/assets/songs/hint/smells-like.mp3`,
+                answerSrc: `${process.env.PUBLIC_URL}/assets/songs/answer/smells-like.mp3`
+            }
+        },
+        'What is "Smells Like Teen Spirit" by Nirvana?'
+    ),
+    createGameTile(
+        'Songs',
+        600,
+        'This Fleetwood Mac song was featured on the 1977 album Rumours.',
+        {
+            kind: 'audio',
+            clue: {
+                hintSrc: `${process.env.PUBLIC_URL}/assets/songs/hint/the-chain.mp3`,
+                answerSrc: `${process.env.PUBLIC_URL}/assets/songs/answer/the-chain.mp3`
+            }
+        },
+        'What is "The Chain" by Fleetwood Mac?'
     )
 ];

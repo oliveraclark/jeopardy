@@ -17,7 +17,7 @@ interface QuestionBase {
 export type GameQuestion = QuestionBase & (
     | { kind: 'text'; clue: { text: string } }
     | { kind: 'image'; clue: { src: string; alt: string } }
-    | { kind: 'audio'; clue: { src: string } }
+    | { kind: 'audio'; clue: { hintSrc: string; answerSrc: string } }
 );
 
 export interface GameState {

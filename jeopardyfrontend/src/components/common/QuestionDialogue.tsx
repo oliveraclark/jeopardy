@@ -7,6 +7,7 @@ import {
     Dialog,
     DialogTitle,
     FormHelperText,
+    Typography,
     Select,
     SelectChangeEvent,
     MenuItem,
@@ -56,17 +57,35 @@ function QuestionDialogue({
                 );
             case 'audio':
                 return (
-                    <Box
-                        role="status"
-                        sx={{ textAlign: 'center', fontSize: '1.5rem' }}
-                    >
-                        Audio clue — playback coming soon
+                    <Box sx={{ textAlign: 'center' }}>
+                        {!showHint && (
+                            <Typography variant="h5" sx={{ mb: 2 }}>
+                                {selectedTile.answer}
+                            </Typography>
+                        )}
+                        <Typography sx={{ mb: 1 }}>
+                            {showHint ? 'Hint clip' : 'Answer clip'}
+                        </Typography>
+                        <Box
+                            key={showHint ? 'hint-audio' : 'answer-audio'}
+                            component="audio"
+                            controls
+                            preload="none"
+                            src={showHint
+                                ? selectedTile.clue.hintSrc
+                                : selectedTile.clue.answerSrc}
+                            aria-label={showHint ? 'Play hint audio' : 'Play answer audio'}
+                            onClick={event => event.stopPropagation()}
+                            sx={{ width: '100%' }}
+                        />
                     </Box>
                 );
         }
     };
 
-    const contentToShow = showHint ? renderClue() : selectedTile.answer;
+    const contentToShow = showHint || selectedTile.kind === 'audio'
+        ? renderClue()
+        : selectedTile.answer;
 
     const handleAnswerSelection = (e: SelectChangeEvent) => {
         setIsCorrect(e.target.value === 'true');
