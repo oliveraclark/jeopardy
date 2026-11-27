@@ -114,7 +114,7 @@ export const gameTiles: GameQuestion[] = [
     createGameTile(
         'Songs',
         100,
-        'This 1995 Britpop hit by Oasis became an international singalong.',
+        'This song was originally called "Wishing Stone"',
         {
             kind: 'audio',
             clue: {
@@ -127,7 +127,7 @@ export const gameTiles: GameQuestion[] = [
     createGameTile(
         'Songs',
         200,
-        'This 1991 Nirvana single became one of the defining songs of the grunge era.',
+        'This song has over 3 billion streams on Spotify',
         {
             kind: 'audio',
             clue: {
@@ -139,8 +139,34 @@ export const gameTiles: GameQuestion[] = [
     ),
     createGameTile(
         'Songs',
+        400,
+        'This song released 7 months before the artist\'s death death',
+        {
+            kind: 'audio',
+            clue: {
+                hintSrc: `${process.env.PUBLIC_URL}/assets/songs/hint/eyez.mp3`,
+                answerSrc: `${process.env.PUBLIC_URL}/assets/songs/answer/eyez.mp3`
+            }
+        },
+        'What is "All Eyez On Me" by 2Pac'
+    ),
+    createGameTile(
+        'Songs',
+        500,
+        'This song\'s title comes from the Roland JP-8080 synthesizer',
+        {
+            kind: 'audio',
+            clue: {
+                hintSrc: `${process.env.PUBLIC_URL}/assets/songs/hint/sandstorm.mp3`,
+                answerSrc: `${process.env.PUBLIC_URL}/assets/songs/answer/sandstorm.mp3`
+            }
+        },
+        'What is "Sandstorm" by Darude'
+    ),
+    createGameTile(
+        'Songs',
         600,
-        'This Fleetwood Mac song was featured on the 1977 album Rumours.',
+        'This song was released in 1977 and featured in a Marvel movie',
         {
             kind: 'audio',
             clue: {
