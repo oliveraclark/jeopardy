@@ -29,7 +29,7 @@ function GameBoard({ questions, onSelectQuestion }: GameBoardProps) {
             <Table aria-label={`${category} questions`}>
             <TableHead>
                 <TableRow sx={{bgcolor: '#2c387e', flex: '1', height: '100px'}}>
-                    <TableCell sx={{fontSize: '4em', fontWeight: 'bold', color: 'white'}} align="center">
+                    <TableCell sx={{fontSize: '3em', fontWeight: 'bold', color: 'white'}} align="center">
                         {category.toUpperCase()}
                     </TableCell>
                 </TableRow>
@@ -44,7 +44,7 @@ function GameBoard({ questions, onSelectQuestion }: GameBoardProps) {
                             scope="row"
                             sx={{
                                 textAlign: 'center',
-                                fontSize: '4em',
+                                fontSize: '3em',
                                 cursor: row.answered ? 'default' : 'pointer',
                                 color: row.answered ? 'grey.600' : 'inherit',
                                 bgcolor: row.answered ? 'grey.300' : 'inherit',

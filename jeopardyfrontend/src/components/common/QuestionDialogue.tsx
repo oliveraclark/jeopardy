@@ -59,7 +59,7 @@ function QuestionDialogue({
                 return (
                     <Box sx={{ textAlign: 'center' }}>
                         {!showHint && (
-                            <Typography variant="h5" sx={{ mb: 2 }}>
+                            <Typography sx={{ mb: 2 }}>
                                 {selectedTile.answer}
                             </Typography>
                         )}
@@ -123,7 +123,7 @@ function QuestionDialogue({
                 variant="outlined"
                 sx={{ m: 2, cursor: 'pointer' }}
             >
-                <CardContent sx={{ fontSize: "6em" }}>
+                <CardContent sx={{ fontSize: "4em" }}>
                     {contentToShow}
                 </CardContent>
             </Card>

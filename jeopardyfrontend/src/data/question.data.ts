@@ -32,6 +32,131 @@ function createGameTile(
 }
 
 export const gameTiles: GameQuestion[] = [
+    //Technology
+    createGameTile(
+        'Technology',
+        100,
+        'This keyboard letter combined with "CTRL" is the paste command on a standarded keyboard',
+        {
+            kind: 'text',
+            clue: {
+                text: 'This keyboard letter combined with "CTRL" is the paste command on a standarded keyboard'
+            }
+        },
+        'What V?'
+    ),
+    createGameTile(
+        'Technology',
+        200,
+        'This base-2 system is used to distinguish "On" or "Off" in all computer systems',
+        {
+            kind: 'text',
+            clue: {
+                text: 'This base-2 system is used to distinguish "On" or "Off" in all computer systems'
+            }
+        },
+        'What is binary?'
+    ),
+    createGameTile(
+        'Technology',
+        300,
+        'This private research university has a 4.6% admission rate and is located in Massachusetts',
+        {
+            kind: 'text',
+            clue: {
+                text: 'This private research university has a 4.6% admission rate and is located in Massachusetts'
+            }
+        },
+        'What is MIT?'
+    ),
+    
+    createGameTile(
+        'Technology',
+        500,
+        'This open-source code base developed by Linus Torvalds in 1991 is used in items such as cars, smart fridges, and even nuclear submarines',
+        {
+            kind: 'text',
+            clue: {
+                text: 'This open-source code base first developed by Linus Torvalds in 1991 is used in items such as cars, smart fridges, and even nuclear submarines'
+            }
+        },
+        'What Linux?'
+    ),
+    //Pop Culture
+    createGameTile(
+        'Pop Culture',
+        100,
+        'This acronym means "Shaking my head."',
+        {
+            kind: 'text',
+            clue: {
+                text: 'This acronym means "Shaking my head"'
+            }
+        },
+        'What is SMH?'
+    ),
+    createGameTile(
+        'Pop Culture',
+        200,
+        'This Harry Potter Character is "The half-blood prince"',
+        {
+            kind: 'text',
+            clue: {
+                text: 'This Harry Potter Character is "The half-blood prince"'
+            }
+        },
+        'Who is Severus Snape?'
+    ),
+    createGameTile(
+        'Pop Culture',
+        300,
+        'This modern-day item made a cameo in the final season of Game of Thrones',
+        {
+            kind: 'text',
+            clue: {
+                text: 'This modern-day item made a cameo in the final season of Game of Thrones'
+            }
+        },
+        'What is a Starbucks cup?'
+    ),
+    createGameTile(
+        'Pop Culture',
+        400,
+        'This game reached over 22 million concurrent players breaking the Roblox single-game record',
+        {
+            kind: 'text',
+            clue: {
+                text: 'This game reached over 22 million concurrent players breaking the Roblox single-game record'
+            }
+        },
+        'What is "Grow a Garden"?'
+    ),
+    createGameTile(
+        'Pop Culture',
+        500,
+        'This fictional airline crashed on a seemingly deserted island in the TV show "Lost"',
+        {
+            kind: 'text',
+            clue: {
+                text: 'This fictional airline crashed on a seemingly deserted island in the TV show "Lost"'
+            }
+        },
+        'What is Oceanic Airlines?'
+    ),
+    createGameTile(
+        'Pop Culture',
+        600,
+        'This comedian got his start on the TV show Mork and Mindy',
+        {
+            kind: 'text',
+            clue: {
+                text: 'This comedian got his start on the TV show Mork and Mindy'
+            }
+        },
+        'Who is Roblin Williams?'
+    ),
+
+
     // Flags
     createGameTile(
         'Flags',
@@ -136,6 +261,19 @@ export const gameTiles: GameQuestion[] = [
             }
         },
         'What is "Smells Like Teen Spirit" by Nirvana?'
+    ),
+    createGameTile(
+        'Songs',
+        300,
+        'Bob Dylan originally wrote the melody and chrous stetch of this song',
+        {
+            kind: 'audio',
+            clue: {
+                hintSrc: `${process.env.PUBLIC_URL}/assets/songs/hint/wagon.mp3`,
+                answerSrc: `${process.env.PUBLIC_URL}/assets/songs/answer/wagon.mp3`
+            }
+        },
+        'What is "Wagon Wheel" by Darius Rucker ?'
     ),
     createGameTile(
         'Songs',
