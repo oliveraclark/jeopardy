@@ -127,11 +127,19 @@ public class GamesController : ControllerBase
         if(request.Score > 0)
         {
             _gameService.AddAnsweredQuestion(game.Pin, request.QuestionId);
+            _gameService.SwitchBuzzerStatus(game.Pin, BuzzerStatus.NotActive, null);
         }
 
         await _hubContext.Clients
             .Group(pin.ToString())
             .SendAsync("ScoreChange", contestant.Id, request.Score, request.QuestionId);
+
+        if(request.Score > 0)
+        {
+            await _hubContext.Clients
+                .Group(pin.ToString())
+                .SendAsync("BuzzersChanged", null, BuzzerStatus.NotActive.ToString());
+        }
 
         return Ok();
     }
@@ -150,7 +158,7 @@ public class GamesController : ControllerBase
 
         await _hubContext.Clients
             .Group(pin.ToString())
-            .SendAsync("BuzzersChanged", request.QuestionId);
+            .SendAsync("BuzzersChanged", request.QuestionId, request.BuzzerStatus.ToString());
 
         return Ok();
 

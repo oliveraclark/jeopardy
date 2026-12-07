@@ -29,6 +29,7 @@ function Host() {
         gameState,
         updateGameState,
         selectQuestionById,
+        changeBuzzers,
         updateContestantScore,
         markQuestionAnswered,
         addContestantToState
@@ -119,8 +120,16 @@ function Host() {
                 }
             );
 
-            connection.on('BuzzersChanged', (questionId: string | null) => {
+            connection.on('BuzzersChanged', (
+                questionId: string | null,
+                buzzerStatusString: string
+            ) => {
                 selectQuestionById(questionId);
+                changeBuzzers(
+                    buzzerStatusString === 'Active'
+                        ? BuzzerStatus.Active
+                        : BuzzerStatus.NotActive
+                );
             });
             
 
@@ -167,7 +176,16 @@ function Host() {
             connection.stop();
         }
     };
-    }, [pin, navigate, updateGameState, addContestantToState]);
+    }, [
+        pin,
+        navigate,
+        updateGameState,
+        addContestantToState,
+        updateContestantScore,
+        markQuestionAnswered,
+        selectQuestionById,
+        changeBuzzers
+    ]);
 
     return (
         <Box

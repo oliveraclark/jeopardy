@@ -2,11 +2,14 @@ using Jeopardy.API.Repositories;
 using Jeopardy.API.Services;
 using Jeopardy.API.Models;
 using Jeopardy.API.Hubs;
+using System.Text.Json.Serialization;
 
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddSignalR();
-builder.Services.AddControllers();
+builder.Services.AddControllers()
+    .AddJsonOptions(options =>
+        options.JsonSerializerOptions.Converters.Add(new JsonStringEnumConverter()));
 
 builder.Services.AddSingleton<IGameRepository, GameRepository>();
 builder.Services.AddScoped<GameService>();

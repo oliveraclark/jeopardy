@@ -19,8 +19,18 @@ export function useGameState() {
 
             return {
                 ...current,
-                selectedQuestionId: question?.id ?? null,
-                buzzerStatus: question ? BuzzerStatus.Active : BuzzerStatus.NotActive
+                selectedQuestionId: question?.id ?? null
+            };
+        });
+    }, []);
+
+    const changeBuzzers = useCallback((buzzerStatus: BuzzerStatus) => {
+        setGameState(current => {
+            if (!current) return current;
+
+            return {
+                ...current,
+                buzzerStatus: buzzerStatus
             };
         });
     }, []);
@@ -96,6 +106,7 @@ export function useGameState() {
         updateContestantScore,
         markQuestionAnswered,
         addContestantToState,
-        selectQuestionById
+        selectQuestionById,
+        changeBuzzers
     };
 }

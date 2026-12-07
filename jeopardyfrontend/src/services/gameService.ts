@@ -43,7 +43,7 @@ export async function switchBuzzers(gamePin: string, status: BuzzerStatus, quest
     const response = await fetch(`${API_URL}/games/${encodeURIComponent(gamePin)}`, {
         method: "PATCH",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ status: status, questionId: questionId })
+        body: JSON.stringify({ buzzerStatus: status, questionId })
     });
 
     if (!response.ok) {

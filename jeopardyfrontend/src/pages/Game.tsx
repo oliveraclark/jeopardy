@@ -38,7 +38,8 @@ function Game() {
         selectQuestionById,
         updateContestantScore,
         markQuestionAnswered,
-        addContestantToState
+        addContestantToState,
+        changeBuzzers
     } = useGameState();
 
     useEffect(() => {
@@ -108,8 +109,9 @@ function Game() {
                         }
                     );
 
-                    hubConnection.on('BuzzersChanged', (questionId: string | null) => {
+                    hubConnection.on('BuzzersChanged', (questionId: string | null, buzzerStatusString: string) => {
                         selectQuestionById(questionId);
+                        changeBuzzers(buzzerStatusString === "Active" ? BuzzerStatus.Active : BuzzerStatus.NotActive)
                     });
 
                     hubConnection.on('PlayAudio', (audioId: string) => {
@@ -194,6 +196,7 @@ function Game() {
         updateContestantScore,
         markQuestionAnswered,
         selectQuestionById,
+        changeBuzzers,
         playAudio
     ]);
 
@@ -216,6 +219,7 @@ function Game() {
 
             if (score > 0) {
                 markQuestionAnswered(answeredQuestion.id);
+                changeBuzzers(BuzzerStatus.NotActive)
             }
 
         } catch (error) {
@@ -225,11 +229,14 @@ function Game() {
 
     async function handleSelectQuestion(question: GameQuestion | null) {
         const questionId = question ? question.id : null;
+        const buzzerStatus = question
+            ? gameState?.buzzerStatus ?? BuzzerStatus.NotActive
+            : BuzzerStatus.NotActive;
 
         selectQuestionById(questionId);
 
         if (pin && gameState) {
-            const response = await switchBuzzers(pin, gameState.buzzerStatus, questionId);
+            const response = await switchBuzzers(pin, buzzerStatus, questionId);
             if (!response.ok) {
                 throw new Error('Failed to open buzzers question');
             }
