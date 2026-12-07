@@ -69,10 +69,35 @@ export const gameTiles: GameQuestion[] = [
         },
         'What is MIT?'
     ),
-    
+    createGameTile(
+        'Technology',
+        400,
+        'This commonplace medical device is a plunger attached to a cylindrical tube, allowing for even \
+        intake and discharge of fluids',
+        {
+            kind: 'text',
+            clue: {
+                text: 'This commonplace medical device is a plunger attached to a cylindrical tube, allowing for even \
+        intake and discharge of fluids'
+            }
+        },
+        'What is a syringe?'
+    ),
     createGameTile(
         'Technology',
         500,
+        'COVID-19 revived this near obsolete Drinker Tank, popular polio-era negative pressure ventilator',
+        {
+            kind: 'text',
+            clue: {
+                text: 'COVID-19 revived this near obsolete Drinker Tank, popular polio-era negative pressure ventilator'
+            }
+        },
+        'What an Iron Lung?'
+    ),
+    createGameTile(
+        'Technology',
+        600,
         'This open-source code base developed by Linus Torvalds in 1991 is used in items such as cars, smart fridges, and even nuclear submarines',
         {
             kind: 'text',
@@ -81,6 +106,72 @@ export const gameTiles: GameQuestion[] = [
             }
         },
         'What Linux?'
+    ),
+
+    createGameTile(
+        'Movie Frames',
+        100,
+        'This film is the third installment in the trilogy',
+        {
+            kind: 'image',
+            clue: {
+                src: `${process.env.PUBLIC_URL}/assets/title-cards/return-of-the-king.jpg`,
+                alt: 'Return of the king'
+            }
+        },
+        'What Lord of the Rings: Return of the King?'
+    ),
+    createGameTile(
+        'Movie Frames',
+        200,
+        'One of the IMAX cameras in this film was destroyed in a stunt chase',
+        {
+            kind: 'image',
+            clue: {
+                src: `${process.env.PUBLIC_URL}/assets/title-cards/dark-knight.webp`,
+                alt: 'How to'
+            }
+        },
+        'What is How to Lose a Guy in 10 Days?'
+    ),
+    createGameTile(
+        'Movie Frames',
+        300,
+        'This film is bsaed on a short story cartoon book of the same name',
+        {
+            kind: 'image',
+            clue: {
+                src: `${process.env.PUBLIC_URL}/assets/title-cards/how-to.avif`,
+                alt: 'How to'
+            }
+        },
+        'What is How to Lose a Guy in 10 Days?'
+    ),
+    createGameTile(
+        'Movie Frames',
+        400,
+        'This film is the first project shot entirely on digital cameras compared to film for the directors',
+        {
+            kind: 'image',
+            clue: {
+                src: `${process.env.PUBLIC_URL}/assets/title-cards/dark-knight.webp`,
+                alt: 'How to'
+            }
+        },
+        'What is The Ballard of Buster Scruggs?'
+    ),
+    createGameTile(
+        'Movie Frames',
+        500,
+        'This film tributes a famous Tom Cruise movie in many ways',
+        {
+            kind: 'image',
+            clue: {
+                src: `${process.env.PUBLIC_URL}/assets/title-cards/planes.png`,
+                alt: 'How to'
+            }
+        },
+        'What is Planes?'
     ),
     //Pop Culture
     createGameTile(
