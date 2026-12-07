@@ -84,7 +84,7 @@ function Game() {
                 updateGameState(loadedGameState);
 
                 const hubConnection = new signalR.HubConnectionBuilder()
-                    .withUrl('http://localhost:5238/gameHub')
+                    .withUrl('/gameHub')
                     .withAutomaticReconnect()
                     .build();
                 connection = hubConnection;

@@ -1,6 +1,6 @@
 import { Contestant } from "@/data/contestants.data";
 import { BuzzerStatus } from "@/types/game.types";
-const API_URL = "http://localhost:5238/api";
+const API_URL = "/api";
 
 export interface CreateGameResponse {
     id: string;

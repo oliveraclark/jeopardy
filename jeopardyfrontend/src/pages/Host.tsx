@@ -94,7 +94,7 @@ function Host() {
 
             // Create SignalR connection
             connection = new signalR.HubConnectionBuilder()
-                .withUrl('http://localhost:5238/gameHub')
+                .withUrl('/gameHub')
                 .withAutomaticReconnect()
                 .build();
 

@@ -1,6 +1,6 @@
 import { Contestant } from "@/data/contestants.data";
 
-const API_URL = "http://localhost:5238/api";
+const API_URL = "/api";
 
 export interface AddContestantRequest {
     name: string;
