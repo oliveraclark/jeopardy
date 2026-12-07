@@ -78,7 +78,7 @@ function Game() {
                         answered: fetchedGame.answeredQuestionIds.includes(question.id)
                     })),
                     selectedQuestionId: null,
-                    buzzerStatus: BuzzerStatus.NotActive
+                    buzzerStatus: BuzzerStatus.Active
                 };
 
                 updateGameState(loadedGameState);
@@ -220,6 +220,8 @@ function Game() {
             if (score > 0) {
                 markQuestionAnswered(answeredQuestion.id);
                 changeBuzzers(BuzzerStatus.NotActive)
+            } else if (score < 0) {
+                changeBuzzers(BuzzerStatus.Active);
             }
 
         } catch (error) {
@@ -229,11 +231,10 @@ function Game() {
 
     async function handleSelectQuestion(question: GameQuestion | null) {
         const questionId = question ? question.id : null;
-        const buzzerStatus = question
-            ? gameState?.buzzerStatus ?? BuzzerStatus.NotActive
-            : BuzzerStatus.NotActive;
+        const buzzerStatus = gameState?.buzzerStatus ?? BuzzerStatus.Active
 
         selectQuestionById(questionId);
+        changeBuzzers(buzzerStatus);
 
         if (pin && gameState) {
             const response = await switchBuzzers(pin, buzzerStatus, questionId);
