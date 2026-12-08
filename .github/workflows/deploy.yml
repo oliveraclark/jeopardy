@@ -36,14 +36,18 @@ jobs:
         with:
           context: ./jeopardybackend.API
           push: true
-          tags: ${{ env.IMAGE_PREFIX }}-backend:${{ env.IMAGE_TAG }}
+          tags: |
+              ${{ env.IMAGE_PREFIX }}-backend:${{ env.IMAGE_TAG }}
+              ${{ env.IMAGE_PREFIX }}-backend:latest
 
       - name: Build and publish frontend image
         uses: docker/build-push-action@v6
         with:
           context: ./jeopardyfrontend
           push: true
-          tags: ${{ env.IMAGE_PREFIX }}-frontend:${{ env.IMAGE_TAG }}
+          tags: |
+            ${{ env.IMAGE_PREFIX }}-frontend:${{ env.IMAGE_TAG }}
+            ${{ env.IMAGE_PREFIX }}-frontend:latest
 
       - name: Copy deployment configuration
         uses: appleboy/scp-action@v0.1.7
