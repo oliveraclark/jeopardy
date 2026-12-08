@@ -70,7 +70,7 @@ jobs:
           fi
 
       - name: Copy deployment configuration
-        uses: appleboy/scp-action@v0.1.7
+        uses: appleboy/scp-action@v1
         with:
           host: ${{ secrets.VPS_HOST }}
           username: ${{ secrets.VPS_USER }}
