@@ -54,14 +54,16 @@ jobs:
           VPS_HOST: ${{ secrets.VPS_HOST }}
           VPS_PORT: ${{ vars.VPS_PORT || '22' }}
           EXPECTED_FINGERPRINT: ${{ secrets.VPS_FINGERPRINT }}
+          
         run: |
           echo "Checking host: $VPS_HOST"
           echo "Checking port: $VPS_PORT"
 
-          ACTUAL=$(ssh-keyscan -T 10 -p "$VPS_PORT" -t ed25519 "$VPS_HOST" 2>/dev/null | ssh-keygen -lf - | awk '{print $2}')
-
+          ACTUAL=$(ssh-keyscan -T 10 -p "$VPS_PORT" -t ecdsa "$VPS_HOST" 2>/dev/null | ssh-keygen -lf - | awk '{print $2}')
+          ssh-keyscan -T 10 -p "$VPS_PORT" -t ed25519,ecdsa,rsa "$VPS_HOST" 2>/dev/null | ssh-keygen -lf -
+          
           echo "Fingerprint seen by GitHub: $ACTUAL"
-
+          
           if [ "$ACTUAL" = "$EXPECTED_FINGERPRINT" ]; then
             echo "Fingerprint matches GitHub secret."
           else
