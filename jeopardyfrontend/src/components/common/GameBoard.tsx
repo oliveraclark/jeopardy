@@ -19,7 +19,7 @@ function GameBoard({ questions, onSelectQuestion }: GameBoardProps) {
     const gameQuestions: GameQuestion[] = questions;
 
     return (
-        <Box sx={{width: '100em', display: 'flex', flexWrap: 'nowrap', gap: 2, overflowX: 'auto' }}>
+        <Box sx={{width: '120em', display: 'flex', flexWrap: 'nowrap', gap: 2, overflowX: 'auto' }}>
         {questionCategories.map((category) => (
             <TableContainer
                 component={Paper}

@@ -98,6 +98,18 @@ export const gameTiles: GameQuestion[] = [
     createGameTile(
         'Technology',
         600,
+        'Often pronounced “gooey”, this three word tech term is shortened to GUI',
+        {
+            kind: 'text',
+            clue: {
+                text: 'Often pronounced “gooey”, this three word tech term is shortened to GUI'
+            }
+        },
+        'What is graphical user interface?'
+    ),
+    createGameTile(
+        'Technology',
+        700,
         'This open-source code base developed by Linus Torvalds in 1991 is used in items such as cars, smart fridges, and even nuclear submarines',
         {
             kind: 'text',
@@ -119,7 +131,7 @@ export const gameTiles: GameQuestion[] = [
                 alt: 'Return of the king'
             }
         },
-        'What Lord of the Rings: Return of the King?'
+        'What is Lord of the Rings: Return of the King?'
     ),
     createGameTile(
         'Movie Frames',
@@ -137,6 +149,19 @@ export const gameTiles: GameQuestion[] = [
     createGameTile(
         'Movie Frames',
         300,
+        '"Cook the man some fucken eggs bitch" is a famous line in this movie',
+        {
+            kind: 'image',
+            clue: {
+                src: `${process.env.PUBLIC_URL}/assets/title-cards/once.jpg`,
+                alt: 'How to'
+            }
+        },
+        'What is Once Were Warriors?'
+    ),
+    createGameTile(
+        'Movie Frames',
+        400,
         'This film is bsaed on a short story cartoon book of the same name',
         {
             kind: 'image',
@@ -149,12 +174,12 @@ export const gameTiles: GameQuestion[] = [
     ),
     createGameTile(
         'Movie Frames',
-        400,
+        500,
         'This film is the first project shot entirely on digital cameras compared to film for the directors',
         {
             kind: 'image',
             clue: {
-                src: `${process.env.PUBLIC_URL}/assets/title-cards/dark-knight.webp`,
+                src: `${process.env.PUBLIC_URL}/assets/title-cards/ballard.webp`,
                 alt: 'How to'
             }
         },
@@ -162,7 +187,7 @@ export const gameTiles: GameQuestion[] = [
     ),
     createGameTile(
         'Movie Frames',
-        500,
+        600,
         'This film tributes a famous Tom Cruise movie in many ways',
         {
             kind: 'image',
@@ -173,6 +198,20 @@ export const gameTiles: GameQuestion[] = [
         },
         'What is Planes?'
     ),
+    createGameTile(
+        'Movie Frames',
+        700,
+        'This film is about the abduction and murder of three civil rights workers',
+        {
+            kind: 'image',
+            clue: {
+                src: `${process.env.PUBLIC_URL}/assets/title-cards/burning.png`,
+                alt: 'How to'
+            }
+        },
+        'What is Mississippi Burning?'
+    ),
+
     //Pop Culture
     createGameTile(
         'Pop Culture',
@@ -189,7 +228,7 @@ export const gameTiles: GameQuestion[] = [
     createGameTile(
         'Pop Culture',
         200,
-        'This Harry Potter Character is "The half-blood prince"',
+        'This Harry Potter character is "The half-blood prince"',
         {
             kind: 'text',
             clue: {
@@ -237,6 +276,18 @@ export const gameTiles: GameQuestion[] = [
     createGameTile(
         'Pop Culture',
         600,
+        'This actor is the highest-grossing actor of all time',
+        {
+            kind: 'text',
+            clue: {
+                text: 'This actor is the highest grossing actor of all time'
+            }
+        },
+        'Who is Samuel L. Jackson?'
+    ),
+    createGameTile(
+        'Pop Culture',
+        700,
         'This comedian got his start on the TV show Mork and Mindy',
         {
             kind: 'text',
@@ -328,6 +379,19 @@ export const gameTiles: GameQuestion[] = [
         'What is Christmas Island?'
     ),
     createGameTile(
+        'Flags',
+        700,
+        'This place become the 47th state is 1912',
+        {
+            kind: 'image',
+            clue: {
+                src: `${process.env.PUBLIC_URL}/assets/flags/new_mex.svg`,
+                alt: 'Flag of answer'
+            }
+        },
+        'What is New Mexio?'
+    ),
+    createGameTile(
         'Songs',
         100,
         'This song was originally called "Wishing Stone"',
@@ -395,6 +459,19 @@ export const gameTiles: GameQuestion[] = [
     createGameTile(
         'Songs',
         600,
+        'This song features in a movie starring actors who have also appeared in films such as Dune, High School Musical, X-Men, and more.',
+        {
+            kind: 'audio',
+            clue: {
+                hintSrc: `${process.env.PUBLIC_URL}/assets/songs/hint/never.mp3`,
+                answerSrc: `${process.env.PUBLIC_URL}/assets/songs/answer/never.mp3`
+            }
+        },
+        'What is "Never Enough" by Loren Allred (Greatest Showman)'
+    ),
+    createGameTile(
+        'Songs',
+        700,
         'This song was released in 1977 and featured in a Marvel movie',
         {
             kind: 'audio',
@@ -404,5 +481,65 @@ export const gameTiles: GameQuestion[] = [
             }
         },
         'What is "The Chain" by Fleetwood Mac?'
-    )
+    ),
+    createGameTile(
+        'Sports',
+        100,
+        'Winning three world cups, this team is considered one of the best in the world',
+        {
+            kind: 'text',
+            clue: {
+                text: 'Winning three world cups, this team is considered one of the best in the world'
+            }
+        },
+        'Who are the All Blacks?'
+    ),
+    createGameTile(
+        'Sports',
+        200,
+        'This sports ball has 300-500 dimples on average',
+        {
+            kind: 'text',
+            clue: {
+                text: 'This sports ball has 300-500 dimples on average'
+            }
+        },
+        'What is a golf ball?'
+    ),
+    createGameTile(
+        'Sports',
+        300,
+        'This city will be the host of the 2032 Olympic games',
+        {
+            kind: 'text',
+            clue: {
+                text: 'This city will be the host of the 2032 Olympic games'
+            }
+        },
+        'What is Brisbane?'
+    ),
+    createGameTile(
+        'Sports',
+        400,
+        'This esports game\'s biggest individual tournament prize was $3 million USD, awarded to the winner of its World Cup Solo Finals',
+        {
+            kind: 'text',
+            clue: {
+                text: 'This esports game\'s biggest individual tournament prize was $3 million USD, awarded to the winner of its World Cup Solo Finals'
+            }
+        },
+        'What is Fortnite?'
+    ),
+    createGameTile(
+        'Sports',
+        500,
+        '"Stale fish" and "Mule kick" are used terms in this sport',
+        {
+            kind: 'text',
+            clue: {
+                text: '"Stale fish" and "Mule kick" are used terms in this sport'
+            }
+        },
+        'What is Snowboarding?'
+    ),
 ];
