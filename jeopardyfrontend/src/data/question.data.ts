@@ -36,14 +36,14 @@ export const gameTiles: GameQuestion[] = [
     createGameTile(
         'Technology',
         100,
-        'This keyboard letter combined with "CTRL" is the paste command on a standarded keyboard',
+        'This keyboard letter combined with "CTRL" is the undo command on a standarded keyboard',
         {
             kind: 'text',
             clue: {
-                text: 'This keyboard letter combined with "CTRL" is the paste command on a standarded keyboard'
+                text: 'This keyboard letter combined with "CTRL" is the undo command on a standarded keyboard'
             }
         },
-        'What V?'
+        'What Z?'
     ),
     createGameTile(
         'Technology',
@@ -252,30 +252,18 @@ export const gameTiles: GameQuestion[] = [
     createGameTile(
         'Pop Culture',
         400,
-        'This game reached over 22 million concurrent players breaking the Roblox single-game record',
+        'Among Justin Bieber\’s five major confirmed relationships, this actress and singer was considered his highest-profile girlfriend.',
         {
             kind: 'text',
             clue: {
-                text: 'This game reached over 22 million concurrent players breaking the Roblox single-game record'
+                text: 'Among Justin Bieber\’s five major confirmed relationships, this actress and singer was considered his highest-profile girlfriend.'
             }
         },
-        'What is "Grow a Garden"?'
+        'What is Selena Gomez?'
     ),
     createGameTile(
         'Pop Culture',
         500,
-        'This fictional airline crashed on a seemingly deserted island in the TV show "Lost"',
-        {
-            kind: 'text',
-            clue: {
-                text: 'This fictional airline crashed on a seemingly deserted island in the TV show "Lost"'
-            }
-        },
-        'What is Oceanic Airlines?'
-    ),
-    createGameTile(
-        'Pop Culture',
-        600,
         'This actor is the highest-grossing actor of all time',
         {
             kind: 'text',
@@ -284,6 +272,18 @@ export const gameTiles: GameQuestion[] = [
             }
         },
         'Who is Samuel L. Jackson?'
+    ),
+    createGameTile(
+        'Pop Culture',
+        600,
+        'This fictional airline crashed on a seemingly deserted island in the TV show "Lost"',
+        {
+            kind: 'text',
+            clue: {
+                text: 'This fictional airline crashed on a seemingly deserted island in the TV show "Lost"'
+            }
+        },
+        'What is Oceanic Airlines?'
     ),
     createGameTile(
         'Pop Culture',
@@ -297,8 +297,6 @@ export const gameTiles: GameQuestion[] = [
         },
         'Who is Roblin Williams?'
     ),
-
-
     // Flags
     createGameTile(
         'Flags',
@@ -312,7 +310,7 @@ export const gameTiles: GameQuestion[] = [
             }
         },
         'What is Canada?'
-    ),
+    ), 
     createGameTile(
         'Flags',
         200,
@@ -541,5 +539,29 @@ export const gameTiles: GameQuestion[] = [
             }
         },
         'What is Snowboarding?'
+    ),
+    createGameTile(
+        'Sports',
+        600,
+        'New Zealand and Australia compete for this rugby union trophy, first contested in 1932',
+        {
+            kind: 'text',
+            clue: {
+                text: 'New Zealand and Australia compete for this rugby union trophy, first contested in 1932'
+            }
+        },
+        'What is the Bledisloe Cup?'
+    ),
+    createGameTile(
+        'Sports',
+        700,
+        'Jesse Owens won his fourth gold medal at the 1936 Berlin Olympics as part of this relay event',
+        {
+            kind: 'text',
+            clue: {
+                text: 'Jesse Owens won his fourth gold medal at the 1936 Berlin Olympics as part of this relay event'
+            }
+        },
+        'What is the 4x100-metre relay?'
     ),
 ];

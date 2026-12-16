@@ -19,7 +19,9 @@ A web app that plays the popular game Jeopardy. Hosts can create games and other
 ### Prerequisites
 
 - .NET 10
-- Prerequisite
+- Node.js 22
+- npm
+- Git
 
 ### Installation
 
@@ -29,7 +31,11 @@ git clone https://github.com/oliveraclark/jeopardy
 cd jeopardy
 
 # Install dependencies
-<install-command>
+cd jeopardybackend.API
+dotnet restore
+
+cd ../jeopardyfrontend
+npm ci
 ```
 
 ### Configuration
