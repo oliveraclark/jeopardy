@@ -11,6 +11,7 @@ import SentimentVerySatisfiedIcon from '@mui/icons-material/SentimentVerySatisfi
 import ThumbUpIcon from '@mui/icons-material/ThumbUp';
 import ThumbDownIcon from '@mui/icons-material/ThumbDown';
 import SentimentDissatisfiedIcon from '@mui/icons-material/SentimentDissatisfied';
+import SentimentNeutralIcon from '@mui/icons-material/SentimentNeutral';
 
 import { getGame } from '../services/gameService';
 import { useGameState } from '../hooks/useGameState';
@@ -21,6 +22,7 @@ function Host() {
     const { pin } = useParams<{ pin: string }>();
     const navigate = useNavigate();
     const connectionRef = useRef<signalR.HubConnection | null>(null);
+    const [signalRReady, setSignalRReady] = useState(false);
     
     const [selectedContestant, setSelectedContestant] = useState<Contestant>();
 
@@ -140,10 +142,19 @@ function Host() {
 
                 try {
                     await connection?.invoke('JoinGame', pin);
+                    if (!cancelled) setSignalRReady(true);
                     console.log('Successfully rejoined game:', pin);
                 } catch (error) {
                     console.error('Failed to rejoin game:', error);
                 }
+            });
+
+            connection.onreconnecting(() => {
+                if (!cancelled) setSignalRReady(false);
+            });
+
+            connection.onclose(() => {
+                if (!cancelled) setSignalRReady(false);
             });
 
             // Connect and join the game group
@@ -155,6 +166,7 @@ function Host() {
             }
 
             await connection.invoke('JoinGame', pin);
+            if (!cancelled) setSignalRReady(true);
 
             console.log('Connected to SignalR game:', pin);
 
@@ -173,7 +185,10 @@ function Host() {
         cancelled = true;
 
         if (connection) {
-            connection.stop();
+            if (connectionRef.current === connection) {
+                connectionRef.current = null;
+            }
+            void connection.stop();
         }
     };
     }, [
@@ -270,6 +285,11 @@ function Host() {
                         ))}
                     </Select>
                 </FormControl>
+                {!signalRReady && (
+                    <Typography role="status" variant="body2" color="text.secondary">
+                        Connecting to game...
+                    </Typography>
+                )}
                 <Box
                     sx={{
                         display: 'grid',
@@ -282,6 +302,7 @@ function Host() {
                         size="small"
                         variant="contained"
                         aria-label="Play laugh track"
+                        disabled={!signalRReady || !selectedContestant}
                         sx={{
                             minWidth: 56,
                             width: 56,
@@ -298,6 +319,7 @@ function Host() {
                         size="small"
                         variant="contained"
                         aria-label="Play laugh track"
+                        disabled={!signalRReady || !selectedContestant}
                         sx={{
                             minWidth: 56,
                             width: 56,
@@ -314,6 +336,7 @@ function Host() {
                         size="small"
                         variant="contained"
                         aria-label="Play laugh track"
+                        disabled={!signalRReady || !selectedContestant}
                         sx={{
                             minWidth: 56,
                             width: 56,
@@ -330,6 +353,7 @@ function Host() {
                         size="small"
                         variant="contained"
                         aria-label="Play laugh track"
+                        disabled={!signalRReady || !selectedContestant}
                         sx={{
                             minWidth: 56,
                             width: 56,
@@ -341,6 +365,23 @@ function Host() {
                         onClick={() => void handleSoundClick('ohno')}
                     >
                         <SentimentDissatisfiedIcon fontSize="medium" />
+                    </Button>
+                    <Button
+                        size="small"
+                        variant="contained"
+                        aria-label="Play laugh track"
+                        disabled={!signalRReady || !selectedContestant}
+                        sx={{
+                            minWidth: 56,
+                            width: 56,
+                            height: 56,
+                            p: 1,
+                            justifySelf: 'center',
+                            touchAction: 'manipulation'
+                        }}
+                        onClick={() => void handleSoundClick('fah')}
+                    >
+                        <SentimentNeutralIcon fontSize="medium" />
                     </Button>
                 </Box>
             </Box>
