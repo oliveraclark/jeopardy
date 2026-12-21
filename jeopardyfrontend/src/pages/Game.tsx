@@ -219,9 +219,6 @@ function Game() {
 
             if (score > 0) {
                 markQuestionAnswered(answeredQuestion.id);
-                changeBuzzers(BuzzerStatus.NotActive)
-            } else if (score < 0) {
-                changeBuzzers(BuzzerStatus.Active);
             }
 
         } catch (error) {
