@@ -36,14 +36,14 @@ export const gameTiles: GameQuestion[] = [
     createGameTile(
         'Technology',
         100,
-        'This keyboard letter combined with "CTRL" is the undo command on a standarded keyboard',
+        'This keyboard letter combined with "CTRL" is the print command on a standarded keyboard',
         {
             kind: 'text',
             clue: {
-                text: 'This keyboard letter combined with "CTRL" is the undo command on a standarded keyboard'
+                text: 'This keyboard letter combined with "CTRL" is the print command on a standarded keyboard'
             }
         },
-        'What Z?'
+        'What P?'
     ),
     createGameTile(
         'Technology',
@@ -379,15 +379,15 @@ export const gameTiles: GameQuestion[] = [
     createGameTile(
         'Flags',
         700,
-        'This place become the 47th state is 1912',
+        'This place is known as the "Centennial State" and has a population of 6 million people',
         {
             kind: 'image',
             clue: {
-                src: `${process.env.PUBLIC_URL}/assets/flags/new_mex.svg`,
+                src: `${process.env.PUBLIC_URL}/assets/flags/colorado.svg`,
                 alt: 'Flag of answer'
             }
         },
-        'What is New Mexio?'
+        'What is Colorado?'
     ),
     createGameTile(
         'Songs',
@@ -470,15 +470,15 @@ export const gameTiles: GameQuestion[] = [
     createGameTile(
         'Songs',
         700,
-        'This song was released in 1977 and featured in a Marvel movie',
+        'This song was a solo debut for this former band member',
         {
             kind: 'audio',
             clue: {
-                hintSrc: `${process.env.PUBLIC_URL}/assets/songs/hint/the-chain.mp3`,
-                answerSrc: `${process.env.PUBLIC_URL}/assets/songs/answer/the-chain.mp3`
+                hintSrc: `${process.env.PUBLIC_URL}/assets/songs/hint/sign.mp3`,
+                answerSrc: `${process.env.PUBLIC_URL}/assets/songs/answer/sign.mp3`
             }
         },
-        'What is "The Chain" by Fleetwood Mac?'
+        'What is "Sign of the Times" by Harry Styles?'
     ),
     createGameTile(
         'Sports',
