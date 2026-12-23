@@ -256,6 +256,27 @@ function Game() {
         </Box>
     }
 
+    const gameCode = pin && (
+        <Box
+            sx={{
+                position: 'fixed',
+                top: 'max(12px, env(safe-area-inset-top))',
+                left: 'max(12px, env(safe-area-inset-left))',
+                zIndex: 1300,
+                px: 1.5,
+                py: 0.75,
+                border: 1,
+                borderColor: 'divider',
+                borderRadius: 1,
+                backgroundColor: 'background.paper'
+            }}
+        >
+            <Typography variant="h4" sx={{ fontWeight: 400 }}>
+                Game code: {pin}
+            </Typography>
+        </Box>
+    );
+
     if(!isHost && contestantID) {
         return (
             <Box
@@ -266,6 +287,7 @@ function Game() {
                     height: '100dvh'
                 }}
             >
+                {gameCode}
                 <Buzzer
                     gamePin={gameState.pin}
                     contestantId={contestantID}
@@ -335,6 +357,7 @@ function Game() {
                 height: '100vh'
             }}
         >
+            {gameCode}
             <Leaderboard contestants={gameState.contestants} />
 
             <GameBoard

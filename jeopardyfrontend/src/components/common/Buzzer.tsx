@@ -46,6 +46,21 @@ function Buzzer({gamePin, contestantId, question, status}: BuzzerProps) {
         }
     }
 
+    let buzzedMessage = "";
+    switch (buzzedStatus?.status) {
+        case PingStatus.Success:
+            buzzedMessage = "You're Up!";
+            break;
+        case PingStatus.Fail:
+            buzzedMessage = "Too Slow!";
+            break;
+        case PingStatus.Error:
+            buzzedMessage = "Unable to buzz.";
+            break;
+        default:
+            break;
+    }
+
     return (
         <Box sx={{ textAlign: "center" }}>
             {status === BuzzerStatus.Active && question ? (
@@ -60,7 +75,7 @@ function Buzzer({gamePin, contestantId, question, status}: BuzzerProps) {
                         variant="h2"
                         sx={{ fontSize: { xs: "3rem", sm: "4rem" }, mb: 3 }}
                     >
-                        {buzzedStatus?.status}
+                        {buzzedMessage}
                     </Typography>
                     <Button
                         variant="contained"
