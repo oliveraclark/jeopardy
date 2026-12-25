@@ -12,6 +12,7 @@ import ThumbUpIcon from '@mui/icons-material/ThumbUp';
 import ThumbDownIcon from '@mui/icons-material/ThumbDown';
 import SentimentDissatisfiedIcon from '@mui/icons-material/SentimentDissatisfied';
 import SentimentNeutralIcon from '@mui/icons-material/SentimentNeutral';
+import WhatshotIcon from '@mui/icons-material/Whatshot';
 
 import { getGame } from '../services/gameService';
 import { useGameState } from '../hooks/useGameState';
@@ -400,6 +401,23 @@ function Host() {
                         onClick={() => void handleSoundClick('fah')}
                     >
                         <SentimentNeutralIcon fontSize="medium" />
+                    </Button>
+                    <Button
+                        size="small"
+                        variant="contained"
+                        aria-label="Play boom sound"
+                        disabled={!signalRReady || !selectedContestant}
+                        sx={{
+                            minWidth: 56,
+                            width: 56,
+                            height: 56,
+                            p: 1,
+                            justifySelf: 'center',
+                            touchAction: 'manipulation'
+                        }}
+                        onClick={() => void handleSoundClick('boom')}
+                    >
+                        <WhatshotIcon fontSize="medium" />
                     </Button>
                 </Box>
             </Box>

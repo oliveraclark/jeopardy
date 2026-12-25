@@ -5,7 +5,8 @@ const audioAssets = {
     correct: `${process.env.PUBLIC_URL}/assets/soundboard/correct.mp3`,
     incorrect: `${process.env.PUBLIC_URL}/assets/soundboard/incorrect.mp3`,
     ohno: `${process.env.PUBLIC_URL}/assets/soundboard/ohno.mp3`,
-    fah: `${process.env.PUBLIC_URL}/assets/soundboard/fah.mp3`
+    fah: `${process.env.PUBLIC_URL}/assets/soundboard/fah.mp3`,
+    boom: `${process.env.PUBLIC_URL}/assets/soundboard/boom.mp3`
 
 } as const;
 
