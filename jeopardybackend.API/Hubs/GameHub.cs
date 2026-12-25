@@ -39,6 +39,13 @@ namespace Jeopardy.API.Hubs
                 .SendAsync("PlayAudio", audioId);
         }
 
+        public Task EndGame(string gamePin)
+        {
+            return Clients
+                .Group(gamePin)
+                .SendAsync("EndGame");
+        }
+
         private static string GetContestantGroupName(string gamePin, string contestantId) =>
             $"{gamePin}:contestant:{contestantId}";
     }

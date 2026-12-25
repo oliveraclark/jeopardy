@@ -65,6 +65,23 @@ function Host() {
         }
     };
 
+    const endGame = async () => {
+        const connection = connectionRef.current;
+        if (!connection || connection.state !== signalR.HubConnectionState.Connected) {
+            console.error('SignalR is not connected');
+            return;
+        }
+
+        try {
+            await connection.invoke(
+                'EndGame',
+                pin,
+            );
+        } catch (error) {
+            console.error('Failed to request laugh track:', error);
+        }
+    }
+
     useEffect(() => {
         let connection: signalR.HubConnection | null = null;
         let cancelled = false;
@@ -218,6 +235,7 @@ function Host() {
                 pb: 'max(16px, env(safe-area-inset-bottom))'
             }}
         >
+            <Button onClick={() => void endGame()} variant='contained' sx={{width: '200px'}}>Finish Game</Button>
             <Box
                 sx={{
                     width: '100%',

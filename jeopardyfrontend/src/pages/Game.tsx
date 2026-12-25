@@ -98,6 +98,12 @@ function Game() {
                     }
                 );
 
+                hubConnection.on('EndGame', () => {
+                    if (!cancelled && pin) {
+                        navigate(`/game/${pin}/podium`);
+                    }
+                });
+
                 if (!isHost) {
                     hubConnection.on(
                         'ScoreChange',
